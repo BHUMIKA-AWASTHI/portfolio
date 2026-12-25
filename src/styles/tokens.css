@@ -1,0 +1,40 @@
+:root {
+  /* Surface Palette */
+  --color-cream-base: #f2ece4;
+  --color-cream-light: #f8f4ee;
+  --color-cream-shadow: #e5dcd0;
+  --color-obsidian: #111111;
+  --color-obsidian-card: #161616;
+  --color-obsidian-elevated: #1c1b1a;
+
+  /* Ink Palette */
+  --color-ink-dark: #141414;
+  --color-ink-body: #423e39;
+  --color-ink-muted: #8b7b68;
+  --color-ink-light: #f2ece4;
+  --color-ink-light-secondary: #a89f94;
+  --color-ink-light-muted: #787168;
+
+  /* Accent & Hairlines */
+  --color-gold: #b59972;
+  --color-gold-soft: #c7ae88;
+  --color-gold-dim: rgba(181, 153, 114, 0.42);
+  --color-border-dark: rgba(242, 236, 228, 0.16);
+  --color-border-dark-hover: rgba(199, 174, 136, 0.55);
+  --color-border-light: rgba(20, 20, 20, 0.12);
+
+  /* Typography */
+  --font-display-hero: 'Italiana', 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --section-pad-x: clamp(1.5rem, 5vw, 4.5rem);
+  --section-pad-y: clamp(4rem, 7vw, 6.5rem);
+
+  /* Radii & Shadows */
+  --radius-none: 0px;
+  --radius-subtle: 2px;
+  --shadow-card: 0 24px 48px -18px rgba(0, 0, 0, 0.65);
+}

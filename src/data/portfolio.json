@@ -1,0 +1,159 @@
+{
+  "topRole": "WEB & UI DEVELOPER",
+  "year": "2026",
+  "heroHeadline": "PORTFOLIO",
+  "eyebrow": "CREATIVE",
+  "roleLines": ["WEB & UI", "DEVELOPER"],
+  "bio": "Computer Science graduate crafting responsive, SEO-friendly web interfaces with React.js, Next.js, JavaScript, and TypeScript.",
+  "firstName": "BHUMIKA",
+  "lastName": "AWASTHI",
+  "stampText": "BUILDING DIGITAL EXPERIENCES",
+  "stampInitial": "B",
+  "portraitSrc": "/portrait.png",
+  "portraitAlt": "Bhumika Awasthi portrait",
+  "experienceTitle": "WORK EXPERIENCE",
+  "experience": [
+    {
+      "id": "exp-1",
+      "period": "AUG 2026 — PRESENT",
+      "type": "WEB DEVELOPER",
+      "role": "Web Developer",
+      "company": "SafeXnet World Pvt. Ltd.",
+      "summary": "Developing responsive, SEO-friendly websites using Next.js, React.js, TypeScript, and Material UI, while contributing role-based HRMS SaaS dashboards and REST API integrations."
+    },
+    {
+      "id": "exp-2",
+      "period": "MAY 2026 — AUG 2026",
+      "type": "FRONTEND & QA",
+      "role": "Web Developer",
+      "company": "i-SmokeStack",
+      "summary": "Worked with JavaScript, HTML, and CSS for frontend UI improvements while performing functional, UI, and cross-browser responsive testing across devices."
+    },
+    {
+      "id": "exp-3",
+      "period": "SEP 2025 — DEC 2025",
+      "type": "FULL STACK",
+      "role": "Full Stack Engineer",
+      "company": "Aimerz.ai × Snapdeal",
+      "summary": "Developed modular, reusable React.js components and responsive multi-device layouts, integrating RESTful APIs and optimizing code quality."
+    }
+  ],
+  "educationTitle": "EDUCATION",
+  "education": [
+    {
+      "id": "edu-1",
+      "year": "2022 — 2026",
+      "degree": "B.Tech in Computer Science Engineering",
+      "field": "CGPA: 8.1",
+      "institution": "Hindustan College of Science and Technology, Mathura",
+      "summary": "Core coursework in Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks with hands-on full-stack web development."
+    },
+    {
+      "id": "edu-2",
+      "year": "2022",
+      "degree": "Class XII (PCM + Computer Science, CBSE)",
+      "field": "72%",
+      "institution": "John Milton Public School, Agra",
+      "summary": "Higher secondary studies focused on Physics, Chemistry, Mathematics, and Computer Science."
+    },
+    {
+      "id": "edu-3",
+      "year": "2020",
+      "degree": "Class X (CBSE)",
+      "field": "76%",
+      "institution": "Sheerwood College, Jhansi",
+      "summary": "Completed secondary schooling under the Central Board of Secondary Education (CBSE)."
+    },
+    {
+      "id": "edu-4",
+      "year": "CERTIFICATIONS",
+      "degree": "Verified Credentials",
+      "field": "Microsoft & RCPL",
+      "institution": "Microsoft Azure AI Fundamentals · Full Stack Web Developer (Advanced)",
+      "summary": "Certified in cloud AI fundamentals and advanced full-stack web application development."
+    }
+  ],
+  "servicesTitle": "SKILLS & FOCUS",
+  "services": [
+    {
+      "id": "frontend-dev",
+      "icon": "globe",
+      "title": "FRONTEND DEVELOPMENT",
+      "description": "React.js, Next.js, TypeScript & Tailwind CSS"
+    },
+    {
+      "id": "ui-ux",
+      "icon": "layers",
+      "title": "UI / UX IMPLEMENTATION",
+      "description": "Reusable components, Material UI & responsive web"
+    },
+    {
+      "id": "api-backend",
+      "icon": "frame",
+      "title": "APIS & DATABASES",
+      "description": "REST APIs, Node.js, Express, FastAPI & MongoDB"
+    },
+    {
+      "id": "testing-seo",
+      "icon": "compass",
+      "title": "TESTING & SEO",
+      "description": "Cross-browser QA, UI testing & performance"
+    }
+  ],
+  "processTitle": "MY PROCESS",
+  "process": [
+    {
+      "step": "01",
+      "title": "DISCOVER",
+      "description": "Understanding user needs, page structure, and goals."
+    },
+    {
+      "step": "02",
+      "title": "DESIGN",
+      "description": "Crafting responsive UI layouts and Figma concepts."
+    },
+    {
+      "step": "03",
+      "title": "DEVELOP",
+      "description": "Building reusable React/Next.js components and APIs."
+    },
+    {
+      "step": "04",
+      "title": "DELIVER",
+      "description": "Running functional, responsive, and SEO testing."
+    }
+  ],
+  "contact": {
+    "headlineLines": ["LET'S CREATE", "SOMETHING", "BEAUTIFUL"],
+    "connectTitle": "LET'S CONNECT",
+    "email": "bhumikaawasthi1@gmail.com",
+    "phone": "+91 9389656905",
+    "website": "github.com/bhumikaawasthi",
+    "location": "Based in Agra, India",
+    "followTitle": "FOLLOW",
+    "socials": [
+      {
+        "platform": "instagram",
+        "label": "@bhumikaawasthi",
+        "url": "https://instagram.com"
+      },
+      {
+        "platform": "behance",
+        "label": "behance.net/bhumikaawasthi",
+        "url": "https://behance.net"
+      },
+      {
+        "platform": "linkedin",
+        "label": "linkedin.com/in/bhumikaawasthi",
+        "url": "https://linkedin.com"
+      },
+      {
+        "platform": "dribbble",
+        "label": "github.com/bhumikaawasthi",
+        "url": "https://github.com"
+      }
+    ],
+    "monogramLeft": "B",
+    "monogramRight": "A"
+  }
+}

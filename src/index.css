@@ -1,0 +1,58 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-obsidian);
+    color: var(--color-ink-dark);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    background-color: var(--color-cream-base);
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-obsidian);
+  }
+}
+
+.font-display-hero {
+  font-family: var(--font-display-hero);
+}
+
+.font-editorial-serif {
+  font-family: var(--font-serif);
+}
+
+.font-editorial-sans {
+  font-family: var(--font-sans);
+}
+
+/* Silk-drape warm alabaster background mimicking the reference hero */
+.hero-silk-surface {
+  background-color: var(--color-cream-base);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 18% 12%, rgba(255, 252, 247, 0.92) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 55% at 78% 18%, rgba(227, 217, 203, 0.65) 0%, transparent 60%),
+    linear-gradient(132deg, rgba(250, 246, 240, 0.85) 0%, rgba(235, 226, 214, 0.55) 38%, rgba(246, 241, 234, 0.9) 62%, rgba(226, 216, 203, 0.65) 100%),
+    radial-gradient(ellipse 90% 45% at 45% 88%, rgba(229, 220, 207, 0.55) 0%, transparent 70%);
+}
+
+.section-cream-surface {
+  background-color: var(--color-cream-base);
+  background-image:
+    radial-gradient(ellipse 70% 50% at 85% 20%, rgba(255, 251, 245, 0.6) 0%, transparent 60%),
+    linear-gradient(180deg, #f3ede5 0%, #efe8de 100%);
+}
+
+.section-obsidian-surface {
+  background-color: var(--color-obsidian);
+  background-image: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.02) 0%, transparent 70%);
+}
