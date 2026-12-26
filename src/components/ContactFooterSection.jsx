@@ -1,12 +1,14 @@
-import { Instagram, Linkedin, Dribbble } from 'lucide-react';
+import { Instagram, Linkedin, Dribbble, Github } from 'lucide-react';
 import SparkleIcon from './SparkleIcon';
 
 function SocialPlatformIcon({ platform }) {
   const cls = 'h-3.5 w-3.5 shrink-0';
-  if (platform === 'instagram') return <Instagram className={cls} strokeWidth={1.6} />;
-  if (platform === 'linkedin') return <Linkedin className={cls} strokeWidth={1.6} />;
-  if (platform === 'dribbble') return <Dribbble className={cls} strokeWidth={1.6} />;
-  if (platform === 'behance') {
+  const key = platform?.toLowerCase();
+  if (key === 'instagram') return <Instagram className={cls} strokeWidth={1.6} />;
+  if (key === 'linkedin') return <Linkedin className={cls} strokeWidth={1.6} />;
+  if (key === 'dribbble') return <Dribbble className={cls} strokeWidth={1.6} />;
+  if (key === 'github') return <Github className={cls} strokeWidth={1.6} />;
+  if (key === 'behance') {
     return (
       <span className="inline-flex h-3.5 w-3.5 shrink-0 items-center justify-center text-[10px] font-bold tracking-tighter">
         Bē
