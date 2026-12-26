@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="B/A Monogram">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#1c1916" />
+      <stop offset="100%" stop-color="#111111" />
+    </radialGradient>
+    <linearGradient id="gold" x1="12%" y1="10%" x2="88%" y2="90%">
+      <stop offset="0%" stop-color="#e7cda4" />
+      <stop offset="50%" stop-color="#dfc398" />
+      <stop offset="100%" stop-color="#b59972" />
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian surface with subtle warm editorial frame -->
+  <rect x="0" y="0" width="64" height="64" rx="13" fill="url(#bg)" />
+  <rect
+    x="2.5"
+    y="2.5"
+    width="59"
+    height="59"
+    rx="10.5"
+    fill="none"
+    stroke="#b59972"
+    stroke-opacity="0.34"
+    stroke-width="0.9"
+  />
+
+  <!-- Editorial Serif B -->
+  <path
+    fill="url(#gold)"
+    fill-rule="evenodd"
+    d="M 10.6 17.5 L 19.8 17.5 C 24.5 17.5 26.7 19.7 26.7 22.8 C 26.7 25.9 24.5 27.9 21.2 28.6 C 25.2 29.2 27.9 31.5 27.9 35.3 C 27.9 39.7 24.5 42.5 19.4 42.5 L 10.6 42.5 L 10.6 41.6 C 12.4 41.5 13.0 40.9 13.0 39.0 L 13.0 21.0 C 13.0 19.1 12.4 18.5 10.6 18.4 Z M 15.4 18.6 L 15.4 28.3 L 19.0 28.3 C 22.3 28.3 23.9 26.3 23.9 23.1 C 23.9 20.1 22.2 18.6 18.9 18.6 Z M 15.4 29.4 L 15.4 41.4 L 19.1 41.4 C 22.8 41.4 24.9 39.1 24.9 35.4 C 24.9 31.5 22.7 29.4 19.0 29.4 Z"
+  />
+
+  <!-- Delicate Diagonal Slash -->
+  <path
+    fill="url(#gold)"
+    fill-opacity="0.86"
+    d="M 35.8 17.2 L 36.8 17.5 L 27.4 46.8 L 26.4 46.5 Z"
+  />
+
+  <!-- Editorial Serif A (slight downward offset matching translate-y-1) -->
+  <path
+    fill="url(#gold)"
+    fill-rule="evenodd"
+    d="M 42.4 20.0 L 43.7 20.0 L 51.8 42.1 C 52.4 43.7 53.0 44.3 54.4 44.4 L 54.4 45.3 L 47.2 45.3 L 47.2 44.4 C 48.7 44.3 49.2 43.7 48.7 42.2 L 46.8 36.7 L 37.6 36.7 L 35.5 42.2 C 34.9 43.7 35.4 44.3 37.2 44.4 L 37.2 45.3 L 31.1 45.3 L 31.1 44.4 C 32.6 44.3 33.2 43.6 33.9 42.0 Z M 42.2 23.8 L 38.0 35.5 L 46.4 35.5 Z"
+  />
+</svg>
