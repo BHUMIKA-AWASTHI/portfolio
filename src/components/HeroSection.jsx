@@ -73,10 +73,7 @@ export default function HeroSection({ profile }) {
           >
             <span>{profile.topRole}</span>
             <div className="flex items-center gap-3.5">
-              <div className="flex items-center gap-1.5">
-                <SparkleIcon className="w-3 h-3" color="#8D775C" />
-                <span className="tracking-[0.15em]">{profile.year}</span>
-              </div>
+              <SparkleIcon className="w-3 h-3" color="#8D775C" />
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -220,10 +217,7 @@ export default function HeroSection({ profile }) {
           style={{ color: '#2A231D' }}
         >
           <span>{profile.topRole}</span>
-          <div className="flex items-center gap-2.5">
-            <SparkleIcon className="w-3.5 h-3.5" color="#8D775C" />
-            <span className="tracking-[0.18em]">{profile.year}</span>
-          </div>
+          <SparkleIcon className="w-3.5 h-3.5" color="#8D775C" />
         </div>
 
         {/* Giant Display Title */}
