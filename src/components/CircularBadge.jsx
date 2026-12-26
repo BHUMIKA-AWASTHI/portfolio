@@ -1,12 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useId, useRef } from 'react';
 import gsap from 'gsap';
 import SparkleIcon from './SparkleIcon';
 
 export default function CircularBadge({
   text = 'DESIGNING DIGITAL EXPERIENCES',
   initial = 'B',
+  textColor = 'var(--color-ink-body)',
+  accentColor = 'var(--color-gold)',
+  size = 'md',
 }) {
   const ringRef = useRef(null);
+  const pathId = useId();
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -20,8 +24,18 @@ export default function CircularBadge({
     return () => ctx.revert();
   }, []);
 
+  const containerSize =
+    size === 'sm'
+      ? 'w-[86px] h-[86px] min-[400px]:w-24 min-[400px]:h-24 sm:w-28 sm:h-28'
+      : 'w-28 h-28 md:w-32 md:h-32';
+
+  const initialSize =
+    size === 'sm'
+      ? 'text-[30px] min-[400px]:text-[34px] sm:text-[38px]'
+      : 'text-4xl md:text-[42px]';
+
   return (
-    <div className="relative flex items-center justify-center w-28 h-28 md:w-32 md:h-32 select-none">
+    <div className={`relative flex items-center justify-center ${containerSize} select-none`}>
       {/* Rotating circular text */}
       <svg
         ref={ringRef}
@@ -31,18 +45,18 @@ export default function CircularBadge({
       >
         <defs>
           <path
-            id="heroStampCircle"
+            id={pathId}
             d="M 70, 70 m -50, 0 a 50,50 0 1,1 100,0 a 50,50 0 1,1 -100,0"
           />
         </defs>
         <text
-          fill="var(--color-ink-body)"
+          fill={textColor}
           fontSize="8.2"
           fontWeight="500"
           letterSpacing="3.4px"
           className="uppercase font-editorial-sans"
         >
-          <textPath href="#heroStampCircle" startOffset="0%">
+          <textPath href={`#${pathId}`} startOffset="0%">
             {text}
           </textPath>
         </text>
@@ -50,8 +64,8 @@ export default function CircularBadge({
 
       {/* Center Serif Initial */}
       <span
-        className="absolute font-editorial-serif text-4xl md:text-[42px] font-light tracking-tight"
-        style={{ color: 'var(--color-gold)' }}
+        className={`absolute font-editorial-serif ${initialSize} font-normal tracking-tight`}
+        style={{ color: accentColor }}
       >
         {initial}
       </span>
@@ -59,11 +73,11 @@ export default function CircularBadge({
       {/* Accent Gold Sparkles */}
       <SparkleIcon
         className="absolute -bottom-1 left-4 w-3 h-3"
-        color="var(--color-gold)"
+        color={accentColor}
       />
       <SparkleIcon
         className="absolute top-3 right-3 w-2.5 h-2.5"
-        color="var(--color-gold)"
+        color={accentColor}
       />
     </div>
   );
