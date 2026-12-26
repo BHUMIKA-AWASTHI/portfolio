@@ -8,6 +8,7 @@ export default function CircularBadge({
   textColor = 'var(--color-ink-body)',
   accentColor = 'var(--color-gold)',
   size = 'md',
+  glow = false,
 }) {
   const ringRef = useRef(null);
   const pathId = useId();
@@ -26,12 +27,12 @@ export default function CircularBadge({
 
   const containerSize =
     size === 'sm'
-      ? 'w-[86px] h-[86px] min-[400px]:w-24 min-[400px]:h-24 sm:w-28 sm:h-28'
+      ? 'w-[84px] h-[84px] min-[400px]:w-[92px] min-[400px]:h-[92px] sm:w-28 sm:h-28'
       : 'w-28 h-28 md:w-32 md:h-32';
 
   const initialSize =
     size === 'sm'
-      ? 'text-[30px] min-[400px]:text-[34px] sm:text-[38px]'
+      ? 'text-[31px] min-[400px]:text-[35px] sm:text-[39px]'
       : 'text-4xl md:text-[42px]';
 
   return (
@@ -51,12 +52,12 @@ export default function CircularBadge({
         </defs>
         <text
           fill={textColor}
-          fontSize="8.2"
+          fontSize="8.1"
           fontWeight="500"
-          letterSpacing="3.4px"
+          letterSpacing="4.1px"
           className="uppercase font-editorial-sans"
         >
-          <textPath href={`#${pathId}`} startOffset="0%">
+          <textPath href={`#${pathId}`} startOffset="2%">
             {text}
           </textPath>
         </text>
@@ -64,19 +65,24 @@ export default function CircularBadge({
 
       {/* Center Serif Initial */}
       <span
-        className={`absolute font-editorial-serif ${initialSize} font-normal tracking-tight`}
-        style={{ color: accentColor }}
+        className={`absolute font-editorial-serif ${initialSize} font-medium tracking-tight leading-none`}
+        style={{
+          color: accentColor,
+          textShadow: glow
+            ? '0 2px 10px rgba(16, 10, 5, 0.8), 0 0 18px rgba(212, 174, 118, 0.35)'
+            : undefined,
+        }}
       >
         {initial}
       </span>
 
       {/* Accent Gold Sparkles */}
       <SparkleIcon
-        className="absolute -bottom-1 left-4 w-3 h-3"
+        className="absolute bottom-2 left-2.5 w-2.5 h-2.5"
         color={accentColor}
       />
       <SparkleIcon
-        className="absolute top-3 right-3 w-2.5 h-2.5"
+        className="absolute top-3 right-3 w-2 h-2"
         color={accentColor}
       />
     </div>

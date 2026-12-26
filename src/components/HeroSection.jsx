@@ -60,22 +60,22 @@ export default function HeroSection({ profile }) {
       className="hero-silk-surface relative overflow-hidden md:pt-9"
       style={{ color: 'var(--color-ink-dark)' }}
     >
-      {/* Mobile Magazine Layout (<= 767px) — full 100dvh */}
-      <div className="md:hidden relative flex flex-col h-[100dvh] min-h-[600px] pt-4 min-[400px]:pt-5">
+      {/* Mobile Magazine Layout (<= 767px) — editorial magazine cover proportions */}
+      <div className="md:hidden relative flex flex-col h-[82svh] min-h-[590px] max-h-[690px] pt-4 min-[400px]:pt-5">
         {/* Mobile Top Metadata Bar + Dropdown Wrapper */}
         <div className="relative z-30 shrink-0">
           <div
-            className="hero-topbar flex items-center justify-between px-5 sm:px-8 pb-2.5 border-b text-[10.5px] sm:text-xs font-medium tracking-[0.18em] uppercase"
+            className="hero-topbar flex items-center justify-between px-5 sm:px-8 pb-2.5 border-b text-[10.5px] sm:text-xs font-medium tracking-[0.17em] uppercase"
             style={{
-              borderColor: 'rgba(20, 20, 20, 0.09)',
-              color: '#221E1A',
+              borderColor: 'rgba(28, 22, 16, 0.11)',
+              color: '#2A231D',
             }}
           >
             <span>{profile.topRole}</span>
             <div className="flex items-center gap-3.5">
               <div className="flex items-center gap-1.5">
-                <SparkleIcon className="w-3 h-3" color="#9A805E" />
-                <span className="tracking-[0.16em]">{profile.year}</span>
+                <SparkleIcon className="w-3 h-3" color="#8D775C" />
+                <span className="tracking-[0.15em]">{profile.year}</span>
               </div>
               <button
                 type="button"
@@ -123,62 +123,76 @@ export default function HeroSection({ profile }) {
         </div>
 
         {/* Mobile Giant Display Title */}
-        <div className="hero-headline relative z-10 shrink-0 px-4 sm:px-6 pt-2 sm:pt-3 select-none">
+        <div className="hero-headline relative z-10 shrink-0 px-4 sm:px-6 pt-2.5 sm:pt-3 select-none">
           <h1
-            className="font-editorial-serif text-center font-normal uppercase leading-[0.82] tracking-[-0.025em]"
+            className="font-editorial-serif text-center font-medium uppercase leading-[0.82] tracking-[-0.03em] origin-top scale-y-[1.06]"
             style={{
-              fontSize: 'clamp(2.85rem, 15.2vw, 5.4rem)',
-              color: '#181512',
+              fontSize: 'clamp(3.15rem, 16.6vw, 6rem)',
+              color: '#181410',
             }}
           >
             {profile.heroHeadline}
           </h1>
         </div>
 
-        {/* Mobile Full-Bleed Overlapping Portrait + Dark Overlaid Editorial Footer */}
-        <div className="relative z-20 flex-1 min-h-0 -mt-7 min-[400px]:-mt-8 sm:-mt-10 w-full overflow-hidden">
+        {/* Mobile Full-Bleed Overlapping Portrait + Warm Bronze-Espresso Overlaid Editorial Footer */}
+        <div className="relative z-20 flex-1 min-h-0 -mt-5 min-[400px]:-mt-6 sm:-mt-8 w-full overflow-hidden">
           <img
             src={profile.portraitSrc}
             alt={profile.portraitAlt}
-            className="hero-portrait block w-full h-full object-cover object-[30%_0%]"
+            className="hero-portrait hero-portrait-grade block w-full h-full object-cover object-[42%_2%]"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to left, transparent 0%, black 4%)',
+              maskImage:
+                'linear-gradient(to left, transparent 0%, black 4%)',
+            }}
           />
 
-          {/* Warm Bronze-Espresso to Obsidian Bottom Scrim */}
+          {/* Warm Bronze-Umber to Espresso Bottom Scrim */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
               background:
-                'linear-gradient(to top, #12100E 0%, rgba(22, 17, 13, 0.96) 16%, rgba(38, 28, 19, 0.82) 31%, rgba(72, 54, 38, 0.34) 46%, rgba(120, 96, 72, 0.1) 58%, rgba(120, 96, 72, 0) 70%)',
+                'linear-gradient(to top, #251B13 0%, rgba(39, 28, 19, 0.96) 15%, rgba(56, 41, 28, 0.8) 31%, rgba(86, 64, 44, 0.36) 46%, rgba(125, 98, 70, 0.09) 58%, rgba(125, 98, 70, 0) 70%)',
             }}
           />
 
           {/* Overlaid Copy (Bottom Left) + Circular Monogram Stamp (Bottom Right) */}
-          <div className="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-8 pb-7 sm:pb-9 flex items-end justify-between gap-3">
+          <div className="absolute inset-x-0 bottom-0 z-20 px-5 sm:px-8 pb-6 sm:pb-8 flex items-end justify-between gap-3">
             <div className="min-w-0">
               <p
-                className="hero-left-stagger text-[12px] min-[400px]:text-[13px] sm:text-sm font-normal uppercase tracking-[0.16em]"
-                style={{ color: 'rgba(248, 243, 235, 0.9)' }}
+                className="hero-left-stagger text-[12px] min-[400px]:text-[12.5px] sm:text-sm font-normal uppercase tracking-[0.15em]"
+                style={{
+                  color: 'rgba(250, 245, 238, 0.92)',
+                  textShadow: '0 1px 6px rgba(18, 12, 7, 0.55)',
+                }}
               >
                 {profile.eyebrow}
               </p>
 
               <h2
-                className="hero-left-stagger mt-0.5 font-editorial-sans text-[17px] min-[400px]:text-[19px] sm:text-[22px] font-normal uppercase leading-[1.18] tracking-[0.06em]"
-                style={{ color: '#FAF6F0' }}
+                className="hero-left-stagger mt-0.5 font-editorial-sans text-[18px] min-[400px]:text-[19.5px] sm:text-[23px] font-normal uppercase leading-[1.16] tracking-[0.055em]"
+                style={{
+                  color: '#FCF8F2',
+                  textShadow: '0 1px 10px rgba(18, 12, 7, 0.6)',
+                }}
               >
                 {profile.roleLines.join(' ')}
               </h2>
 
               <p
-                className="hero-left-stagger mt-2.5 max-w-[240px] min-[400px]:max-w-[265px] sm:max-w-[340px] text-[12px] min-[400px]:text-[12.5px] sm:text-[13.5px] leading-[1.48] font-normal"
-                style={{ color: 'rgba(245, 239, 230, 0.88)' }}
+                className="hero-left-stagger mt-2 max-w-[252px] min-[400px]:max-w-[275px] sm:max-w-[340px] text-[12px] min-[400px]:text-[12.5px] sm:text-[13.5px] leading-[1.46] font-light"
+                style={{
+                  color: 'rgba(246, 240, 232, 0.88)',
+                  textShadow: '0 1px 8px rgba(18, 12, 7, 0.55)',
+                }}
               >
                 {profile.bio}
               </p>
 
               <p
-                className="hero-left-stagger mt-3.5 font-editorial-serif text-[21px] min-[375px]:text-[24px] min-[410px]:text-[27px] sm:text-[32px] font-normal uppercase leading-none tracking-[0.02em] whitespace-nowrap"
-                style={{ color: '#D4BC96' }}
+                className="hero-left-stagger hero-name-glow-dark mt-3.5 font-editorial-serif text-[20px] min-[375px]:text-[22px] min-[400px]:text-[24px] min-[430px]:text-[25.5px] sm:text-[32px] font-medium uppercase leading-none tracking-[0.02em] whitespace-nowrap"
               >
                 {profile.firstName} {profile.lastName}
               </p>
@@ -188,9 +202,10 @@ export default function HeroSection({ profile }) {
               <CircularBadge
                 text={profile.stampText}
                 initial={profile.stampInitial}
-                textColor="rgba(245, 239, 230, 0.88)"
-                accentColor="#D4BC96"
+                textColor="rgba(232, 214, 185, 0.86)"
+                accentColor="#DFC398"
                 size="sm"
+                glow
               />
             </div>
           </div>
@@ -200,10 +215,13 @@ export default function HeroSection({ profile }) {
       {/* Desktop Layout (>= 768px) */}
       <div className="hidden md:block mx-auto max-w-[1240px] px-6 sm:px-10 md:px-14">
         {/* Top Metadata Bar */}
-        <div className="hero-topbar flex items-center justify-between text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase">
+        <div
+          className="hero-topbar flex items-center justify-between text-[11px] sm:text-xs font-medium tracking-[0.2em] uppercase"
+          style={{ color: '#2A231D' }}
+        >
           <span>{profile.topRole}</span>
           <div className="flex items-center gap-2.5">
-            <SparkleIcon className="w-3.5 h-3.5" color="var(--color-gold)" />
+            <SparkleIcon className="w-3.5 h-3.5" color="#8D775C" />
             <span className="tracking-[0.18em]">{profile.year}</span>
           </div>
         </div>
@@ -211,10 +229,10 @@ export default function HeroSection({ profile }) {
         {/* Giant Display Title */}
         <div className="hero-headline relative z-10 mt-5 sm:mt-6 md:mt-7 select-none">
           <h1
-            className="font-display-hero text-center font-normal uppercase leading-[0.86] tracking-[-0.02em]"
+            className="font-editorial-serif text-center font-medium uppercase leading-[0.84] tracking-[-0.025em]"
             style={{
-              fontSize: 'clamp(3.6rem, 13.8vw, 11.4rem)',
-              color: 'var(--color-ink-dark)',
+              fontSize: 'clamp(4.2rem, 14.5vw, 11.8rem)',
+              color: '#181410',
             }}
           >
             {profile.heroHeadline}
@@ -232,7 +250,10 @@ export default function HeroSection({ profile }) {
               {profile.eyebrow}
             </p>
 
-            <h2 className="hero-left-stagger mt-2 font-editorial-sans text-3xl sm:text-[34px] md:text-[38px] font-normal uppercase leading-[1.1] tracking-[0.06em]">
+            <h2
+              className="hero-left-stagger mt-2 font-editorial-sans text-3xl sm:text-[34px] md:text-[38px] font-normal uppercase leading-[1.1] tracking-[0.06em]"
+              style={{ color: '#181410' }}
+            >
               {profile.roleLines.map((line, i) => (
                 <span key={i} className="block">
                   {line}
@@ -243,7 +264,7 @@ export default function HeroSection({ profile }) {
             {/* Thin Gold Accent Rule */}
             <div
               className="hero-left-stagger my-5 h-[1.5px] w-11"
-              style={{ backgroundColor: 'var(--color-gold)' }}
+              style={{ backgroundColor: 'var(--color-gold-rich)' }}
             />
 
             <p
@@ -255,8 +276,7 @@ export default function HeroSection({ profile }) {
 
             {/* Editorial Serif Signature Name */}
             <div
-              className="hero-left-stagger mt-9 sm:mt-11 font-editorial-serif text-[32px] sm:text-[38px] font-light uppercase leading-[1.02] tracking-[0.04em]"
-              style={{ color: 'var(--color-gold)' }}
+              className="hero-left-stagger hero-name-glow-light mt-9 sm:mt-11 font-editorial-serif text-[34px] sm:text-[40px] font-medium uppercase leading-[1.02] tracking-[0.035em]"
             >
               <span className="block">{profile.firstName}</span>
               <span className="block">{profile.lastName}</span>
@@ -269,7 +289,7 @@ export default function HeroSection({ profile }) {
               <img
                 src={profile.portraitSrc}
                 alt={profile.portraitAlt}
-                className="block w-full h-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(20,20,20,0.12)]"
+                className="hero-portrait-grade block w-full h-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(32,22,12,0.16)]"
                 style={{
                   WebkitMaskImage:
                     'linear-gradient(to left, transparent 0%, black 3.5%)',

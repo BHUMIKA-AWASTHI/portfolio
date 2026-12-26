@@ -18,6 +18,8 @@
   /* Accent & Hairlines */
   --color-gold: #b59972;
   --color-gold-soft: #c7ae88;
+  --color-gold-luminous: #dfc398;
+  --color-gold-rich: #a6865a;
   --color-gold-dim: rgba(181, 153, 114, 0.42);
   --color-border-dark: rgba(242, 236, 228, 0.16);
   --color-border-dark-hover: rgba(199, 174, 136, 0.55);
