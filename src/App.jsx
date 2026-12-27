@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import portfolioData from './data/portfolio.json';
 import projectsData from './data/projects.json';
 import HeroSection from './components/HeroSection';
@@ -8,6 +8,7 @@ import SelectedWorksSection from './components/SelectedWorksSection';
 import ServicesProcessSection from './components/ServicesProcessSection';
 import ContactFooterSection from './components/ContactFooterSection';
 import WorksPage from './components/WorksPage';
+import PageLoader from './components/PageLoader';
 
 function normalizeRoute(pathname) {
   const clean = pathname.replace(/\/+$/, '') || '/';
@@ -18,6 +19,8 @@ export default function App() {
   const [route, setRoute] = useState(() =>
     normalizeRoute(window.location.pathname)
   );
+  const [loaderDone, setLoaderDone] = useState(false);
+  const [heroReady, setHeroReady] = useState(false);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -36,31 +39,48 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'instant' });
   };
 
-  if (route === '/works') {
-    return (
-      <WorksPage projects={projectsData} onBack={() => navigate('/')} />
-    );
-  }
+  const handleRevealStart = useCallback(() => {
+    setHeroReady(true);
+  }, []);
+
+  const handleLoaderComplete = useCallback(() => {
+    setLoaderDone(true);
+  }, []);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden">
-      <HeroSection profile={portfolioData} />
-      <main>
-        <WorkExperienceSection
-          title={portfolioData.experienceTitle}
-          items={portfolioData.experience}
+    <>
+      {!loaderDone && (
+        <PageLoader
+          name="Bhumika Awasthi"
+          subtitle={portfolioData.topRole}
+          onRevealStart={handleRevealStart}
+          onComplete={handleLoaderComplete}
         />
-        <EducationSection
-          title={portfolioData.educationTitle}
-          items={portfolioData.education}
-        />
-        <SelectedWorksSection
-          projects={projectsData}
-          onViewAllWorks={() => navigate('/works')}
-        />
-        <ServicesProcessSection profile={portfolioData} />
-      </main>
-      <ContactFooterSection contact={portfolioData.contact} />
-    </div>
+      )}
+
+      {route === '/works' ? (
+        <WorksPage projects={projectsData} onBack={() => navigate('/')} />
+      ) : (
+        <div className="min-h-screen w-full overflow-x-hidden">
+          <HeroSection profile={portfolioData} startAnimation={heroReady} />
+          <main>
+            <WorkExperienceSection
+              title={portfolioData.experienceTitle}
+              items={portfolioData.experience}
+            />
+            <EducationSection
+              title={portfolioData.educationTitle}
+              items={portfolioData.education}
+            />
+            <SelectedWorksSection
+              projects={projectsData}
+              onViewAllWorks={() => navigate('/works')}
+            />
+            <ServicesProcessSection profile={portfolioData} />
+          </main>
+          <ContactFooterSection contact={portfolioData.contact} />
+        </div>
+      )}
+    </>
   );
 }

@@ -12,12 +12,20 @@ const MOBILE_NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function HeroSection({ profile }) {
+export default function HeroSection({ profile, startAnimation = true }) {
   const heroRef = useRef(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
+      if (!startAnimation) {
+        gsap.set(
+          '.hero-topbar, .hero-headline, .hero-portrait, .hero-left-stagger, .hero-stamp',
+          { opacity: 0 }
+        );
+        return;
+      }
+
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       tl.fromTo(
@@ -52,7 +60,7 @@ export default function HeroSection({ profile }) {
     }, heroRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [startAnimation]);
 
   return (
     <header

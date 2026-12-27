@@ -29,6 +29,7 @@
   --font-display-hero: 'Italiana', 'Cormorant Garamond', Georgia, serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-cursive: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
 
   /* Layout & Spacing */
   --container-max: 1240px;

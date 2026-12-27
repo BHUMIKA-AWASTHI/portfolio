@@ -35,6 +35,10 @@
   font-family: var(--font-sans);
 }
 
+.font-signature-cursive {
+  font-family: var(--font-cursive);
+}
+
 /* Silk-drape warm alabaster background mimicking the reference hero */
 .hero-silk-surface {
   background-color: #efe7dc;
