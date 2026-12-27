@@ -88,17 +88,18 @@ export default function SelectedWorksSection({ projects = [], onViewAllWorks }) 
           </a>
         </div>
 
-        {/* Responsive Project Cards Grid */}
+        {/* Responsive Project Cards Grid (1 card on mobile, all featured on sm+) */}
         <div
           ref={gridRef}
           className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"
         >
-          {visibleProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onSelect={setSelectedProject}
-            />
+          {visibleProjects.map((project, idx) => (
+            <div key={project.id} className={idx > 0 ? 'hidden sm:block' : ''}>
+              <ProjectCard
+                project={project}
+                onSelect={setSelectedProject}
+              />
+            </div>
           ))}
         </div>
       </div>

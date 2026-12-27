@@ -41,7 +41,7 @@ export default function WorksPage({ projects = [], onBack }) {
   return (
     <div
       ref={pageRef}
-      className="section-obsidian-surface min-h-screen py-10 sm:py-14 md:py-16"
+      className="section-obsidian-surface min-h-screen overflow-x-hidden py-10 sm:py-14 md:py-16"
       style={{ color: 'var(--color-ink-light)' }}
     >
       <div className="mx-auto max-w-[1240px] px-6 sm:px-10 md:px-14">
@@ -77,18 +77,18 @@ export default function WorksPage({ projects = [], onBack }) {
 
         {/* Works Header */}
         <div className="works-page-header mt-10 sm:mt-14">
-          <div className="flex items-center gap-5 sm:gap-7">
-            <h1 className="shrink-0 font-editorial-serif text-3xl sm:text-4xl md:text-5xl font-light uppercase tracking-[0.06em]">
+          <div className="flex items-center gap-3 sm:gap-7">
+            <h1 className="shrink-0 font-editorial-serif text-[21px] min-[390px]:text-2xl sm:text-4xl md:text-5xl font-light uppercase tracking-[0.05em] sm:tracking-[0.06em]">
               SELECTED WORKS
             </h1>
 
             <div
-              className="h-[1px] flex-1"
+              className="h-[1px] min-w-[16px] flex-1"
               style={{ backgroundColor: 'rgba(242, 236, 228, 0.2)' }}
             />
 
             <span
-              className="shrink-0 text-[10.5px] sm:text-[11px] font-medium uppercase tracking-[0.22em]"
+              className="shrink-0 text-[9.5px] sm:text-[11px] font-medium uppercase tracking-[0.15em] sm:tracking-[0.22em]"
               style={{ color: 'var(--color-gold-soft)' }}
             >
               {String(projects.length).padStart(2, '0')} PROJECTS
