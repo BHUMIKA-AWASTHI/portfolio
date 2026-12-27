@@ -54,21 +54,21 @@
     "liveUrl": "#"
   },
   {
-    "id": "safexnet-hrms",
-    "title": "HRMS PLATFORM",
-    "category": "SAAS ENTERPRISE UI",
-    "discipline": "NEXT.JS & MATERIAL UI",
+    "id": "leadgate",
+    "title": "LEADGATE",
+    "category": "LEAD MANAGEMENT SYSTEM",
+    "discipline": "RBAC SAAS & LOAN RECOVERY",
     "year": "2026",
     "featured": true,
     "theme": "dark",
-    "image": "/projects/hrms-platform.jpg",
+    "image": "/projects/leadgate.png",
     "mockupVariant": "architecture-mono",
-    "mockupHeadline": "SAAS HRMS SUITE",
-    "mockupSubhead": "ROLE-BASED DASHBOARDS",
-    "mockupNav": ["OVERVIEW", "PEOPLE", "ACCESS"],
-    "accentColor": "#D6CEC2",
-    "description": "Contributed to a SaaS-based HRMS platform at SafeXnet World Pvt. Ltd. by developing dashboard interfaces, implementing role-based UI access, and integrating REST APIs.",
-    "tags": ["Next.js", "React.js", "TypeScript", "Material UI", "REST APIs"],
+    "mockupHeadline": "LEADGATE LMS",
+    "mockupSubhead": "RBAC LOAN & RECOVERY SUITE",
+    "mockupNav": ["OWNER", "AGENT", "EXECUTIVE"],
+    "accentColor": "#B59972",
+    "description": "Built a complete Lead Management System (LMS) featuring full RBAC dashboards for Company Owner, Agent, and Calling Executive—enabling agents to assign tasks and customer lists to executives alongside end-to-end loan and recovery management.",
+    "tags": ["React.js", "RBAC Dashboards", "Lead Management", "Loan & Recovery", "Task Assignment"],
     "liveUrl": "#"
   }
 ]
