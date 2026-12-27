@@ -76,7 +76,7 @@ export default function ProjectModal({ project, onClose }) {
             <img
               src={coverSrc}
               alt={project.title}
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover object-[50%_20%]"
             />
             <div
               className="pointer-events-none absolute inset-0"

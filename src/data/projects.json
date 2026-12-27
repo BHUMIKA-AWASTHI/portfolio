@@ -1,21 +1,21 @@
 [
   {
-    "id": "glowcart",
-    "title": "GLOWCART",
-    "category": "MERN STACK E-COMMERCE",
-    "discipline": "FULL STACK APP",
+    "id": "mine-eraaah",
+    "title": "MINE ERAAAH",
+    "category": "FASHION E-COMMERCE",
+    "discipline": "DESIGN & FULL STACK DEV",
     "year": "2025",
     "featured": true,
     "theme": "dark",
-    "image": "/projects/glowcart.jpg",
+    "image": "/projects/mine-eraaah.jpg",
     "mockupVariant": "editorial-fashion",
-    "mockupHeadline": "GLOWCART",
-    "mockupSubhead": "CURATED COMMERCE EXPERIENCE",
-    "mockupNav": ["SHOP", "CART", "ACCOUNT"],
+    "mockupHeadline": "Mine Eraaah",
+    "mockupSubhead": "CURATED BOUTIQUE COMMERCE",
+    "mockupNav": ["HOME", "COLLECTIONS", "ABOUT"],
     "accentColor": "#B59972",
-    "description": "Built a full-stack MERN e-commerce application featuring user authentication, a dynamic shopping cart system, REST API integration, and responsive interfaces.",
-    "tags": ["MongoDB", "Express.js", "React.js", "Node.js", "REST APIs"],
-    "liveUrl": "#"
+    "description": "Designed and developed an end-to-end fashion e-commerce platform for a small business featuring category browsing, dynamic cart, pricing, quantity controls, and order management powered by Firebase and Cloud Firestore.",
+    "tags": ["React.js", "Firebase", "Cloud Firestore", "Cart & Orders", "UI Design"],
+    "liveUrl": "https://mine-eraaah.vercel.app/"
   },
   {
     "id": "campuscoin",
