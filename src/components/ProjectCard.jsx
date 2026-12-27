@@ -7,13 +7,25 @@ function MockupArtwork({ project }) {
   const nav = project.mockupNav || ['WORK', 'ABOUT', 'CONTACT'];
   const variant = project.mockupVariant || 'editorial-fashion';
 
-  if (project.image) {
+  const coverSrc = project.coverImage || project.image;
+
+  if (coverSrc) {
     return (
-      <img
-        src={project.image}
-        alt={project.title}
-        className="card-mockup-inner h-full w-full object-cover transition-transform duration-700"
-      />
+      <div className="card-mockup-inner relative h-full w-full overflow-hidden">
+        <img
+          src={coverSrc}
+          alt={project.title}
+          loading="lazy"
+          className="h-full w-full object-cover transition-transform duration-700"
+        />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'linear-gradient(to top, rgba(17, 17, 17, 0.55) 0%, rgba(17, 17, 17, 0.08) 38%, rgba(17, 17, 17, 0) 65%)',
+          }}
+        />
+      </div>
     );
   }
 
@@ -335,7 +347,7 @@ export default function ProjectCard({ project, onSelect }) {
             border: '1px solid rgba(199, 174, 136, 0.35)',
           }}
         >
-          <span>Case Study</span>
+          <span>View Work</span>
           <ArrowUpRight className="h-3 w-3" />
         </div>
       </div>

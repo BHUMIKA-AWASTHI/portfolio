@@ -7,18 +7,14 @@ import ProjectModal from './ProjectModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function SelectedWorksSection({ projects = [] }) {
+export default function SelectedWorksSection({ projects = [], onViewAllWorks }) {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
-  const [showAll, setShowAll] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
   const featuredProjects = projects.filter((p) => p.featured);
-  const initialSet =
+  const visibleProjects =
     featuredProjects.length > 0 ? featuredProjects.slice(0, 4) : projects.slice(0, 4);
-
-  const visibleProjects = showAll ? projects : initialSet;
-  const hasMoreProjects = projects.length > initialSet.length;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -59,26 +55,6 @@ export default function SelectedWorksSection({ projects = [] }) {
     return () => ctx.revert();
   }, []);
 
-  // Animate newly revealed cards when toggling View All Works
-  useEffect(() => {
-    if (!showAll || !gridRef.current) return;
-    const allCards = gridRef.current.querySelectorAll('.project-card');
-    const extraCards = Array.from(allCards).slice(initialSet.length);
-    if (extraCards.length > 0) {
-      gsap.fromTo(
-        extraCards,
-        { y: 32, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: 'power3.out',
-        }
-      );
-    }
-  }, [showAll, initialSet.length]);
-
   return (
     <section
       id="selected-works"
@@ -98,24 +74,21 @@ export default function SelectedWorksSection({ projects = [] }) {
             style={{ backgroundColor: 'rgba(242, 236, 228, 0.2)' }}
           />
 
-          <button
-            type="button"
-            onClick={() => {
-              if (hasMoreProjects) {
-                setShowAll((prev) => !prev);
-              } else if (projects[0]) {
-                setSelectedProject(projects[0]);
-              }
+          <a
+            href="/works"
+            onClick={(e) => {
+              e.preventDefault();
+              onViewAllWorks?.();
             }}
             className="group shrink-0 inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:text-[#C7AE88] cursor-pointer"
             style={{ color: 'var(--color-ink-light)' }}
           >
-            <span>{showAll ? 'SHOW FEATURED' : 'VIEW ALL WORKS'}</span>
+            <span>VIEW ALL WORKS</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-          </button>
+          </a>
         </div>
 
-        {/* Responsive Project Cards Grid (scales automatically as JSON grows) */}
+        {/* Responsive Project Cards Grid */}
         <div
           ref={gridRef}
           className="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"
@@ -130,7 +103,7 @@ export default function SelectedWorksSection({ projects = [] }) {
         </div>
       </div>
 
-      {/* Case Study Modal */}
+      {/* Project Popup Modal */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

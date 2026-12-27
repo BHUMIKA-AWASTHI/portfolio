@@ -35,6 +35,9 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
+  const coverSrc = project.coverImage || project.image;
+  const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl !== '#');
+
   return (
     <div
       ref={overlayRef}
@@ -47,7 +50,7 @@ export default function ProjectModal({ project, onClose }) {
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl border p-7 sm:p-9"
+        className="relative w-full max-w-xl overflow-hidden border"
         style={{
           backgroundColor: 'var(--color-obsidian)',
           borderColor: 'var(--color-gold-dim)',
@@ -58,81 +61,108 @@ export default function ProjectModal({ project, onClose }) {
           type="button"
           onClick={onClose}
           aria-label="Close project details"
-          className="absolute top-5 right-5 flex h-8 w-8 items-center justify-center border transition-colors hover:border-[#C7AE88] cursor-pointer"
+          className="absolute top-4 right-4 z-20 flex h-8 w-8 items-center justify-center border transition-colors hover:border-[#C7AE88] cursor-pointer"
           style={{
+            backgroundColor: 'rgba(17, 17, 17, 0.8)',
             borderColor: 'var(--color-border-dark)',
-            color: 'var(--color-ink-light-secondary)',
+            color: 'var(--color-ink-light)',
           }}
         >
           <X className="h-4 w-4" />
         </button>
 
-        <p
-          className="text-[11px] uppercase tracking-[0.22em]"
-          style={{ color: 'var(--color-gold)' }}
-        >
-          {project.category} · {project.discipline} · {project.year}
-        </p>
-
-        <h3 className="mt-2 font-editorial-serif text-3xl sm:text-4xl font-light uppercase tracking-[0.08em]">
-          {project.title}
-        </h3>
-
-        <div
-          className="my-5 h-[1px] w-12"
-          style={{ backgroundColor: 'var(--color-gold)' }}
-        />
-
-        <p
-          className="text-sm leading-[1.75]"
-          style={{ color: 'var(--color-ink-light-secondary)' }}
-        >
-          {project.description}
-        </p>
-
-        {project.tags?.length > 0 && (
-          <div className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="border px-3 py-1 text-[10px] uppercase tracking-[0.18em]"
-                style={{
-                  borderColor: 'var(--color-border-dark)',
-                  color: 'var(--color-ink-light-secondary)',
-                }}
-              >
-                {tag}
-              </span>
-            ))}
+        {coverSrc && (
+          <div className="relative h-48 sm:h-56 w-full overflow-hidden border-b" style={{ borderColor: 'var(--color-border-dark)' }}>
+            <img
+              src={coverSrc}
+              alt={project.title}
+              className="h-full w-full object-cover"
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  'linear-gradient(to top, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.28) 45%, rgba(17, 17, 17, 0) 100%)',
+              }}
+            />
           </div>
         )}
 
-        <div className="mt-8 flex items-center justify-between border-t pt-5" style={{ borderColor: 'var(--color-border-dark)' }}>
-          <span
-            className="text-[11px] uppercase tracking-[0.18em]"
-            style={{ color: 'var(--color-ink-light-muted)' }}
+        <div className="p-7 sm:p-9">
+          <p
+            className="text-[11px] uppercase tracking-[0.22em]"
+            style={{ color: 'var(--color-gold)' }}
           >
-            Selected Works Archive
-          </span>
-          {project.liveUrl && project.liveUrl !== '#' ? (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.2em] transition-colors hover:text-[#C7AE88]"
-              style={{ color: 'var(--color-gold)' }}
-            >
-              <span>Visit Site</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          ) : (
-            <span
-              className="text-[11px] uppercase tracking-[0.2em]"
-              style={{ color: 'var(--color-gold)' }}
-            >
-              Concept Case Study
-            </span>
+            {project.category} · {project.discipline}
+          </p>
+
+          <h3 className="mt-2 font-editorial-serif text-3xl sm:text-4xl font-light uppercase tracking-[0.08em]">
+            {project.title}
+          </h3>
+
+          <div
+            className="my-5 h-[1px] w-12"
+            style={{ backgroundColor: 'var(--color-gold)' }}
+          />
+
+          <p
+            className="text-sm leading-[1.75]"
+            style={{ color: 'var(--color-ink-light-secondary)' }}
+          >
+            {project.description}
+          </p>
+
+          {project.tags?.length > 0 && (
+            <div className="mt-6 flex flex-wrap gap-2">
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="border px-3 py-1 text-[10px] uppercase tracking-[0.18em]"
+                  style={{
+                    borderColor: 'var(--color-border-dark)',
+                    color: 'var(--color-ink-light-secondary)',
+                  }}
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           )}
+
+          <div
+            className="mt-8 flex items-center justify-end border-t pt-5"
+            style={{ borderColor: 'var(--color-border-dark)' }}
+          >
+            {hasLiveUrl ? (
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 border px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:bg-[#B59972] hover:text-[#111111]"
+                style={{
+                  borderColor: 'var(--color-gold)',
+                  color: 'var(--color-gold-luminous)',
+                }}
+              >
+                <span>View Live</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={(e) => e.preventDefault()}
+                title="Live URL coming soon"
+                className="inline-flex items-center gap-2 border px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors hover:bg-[#B59972] hover:text-[#111111] cursor-pointer"
+                style={{
+                  borderColor: 'var(--color-gold)',
+                  color: 'var(--color-gold-luminous)',
+                }}
+              >
+                <span>View Live</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>
