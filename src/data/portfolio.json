@@ -75,58 +75,28 @@
   "servicesTitle": "TECHNICAL SKILLS",
   "services": [
     {
-      "id": "frontend",
-      "icon": "code",
-      "title": "FRONTEND",
-      "description": "HTML5, CSS3, JavaScript (ES6+), TypeScript, React.js, Next.js, Material UI, Tailwind CSS"
+      "id": "frontend-react",
+      "icon": "globe",
+      "title": "FRONTEND & REACT",
+      "description": "HTML5, CSS3, JavaScript (ES6+), TypeScript, React.js, Next.js, Hooks, Context API & React Router"
     },
     {
-      "id": "react-concepts",
+      "id": "ui-responsive",
       "icon": "layers",
-      "title": "REACT CONCEPTS",
-      "description": "React Hooks, Functional Components, Props & State, Context API, Reusable Components, React Router"
+      "title": "UI & RESPONSIVE DESIGN",
+      "description": "Tailwind CSS, Material UI, Flexbox, CSS Grid, Cross-Browser Compatibility & SEO"
     },
     {
-      "id": "js-concepts",
-      "icon": "cpu",
-      "title": "JAVASCRIPT CONCEPTS",
-      "description": "DOM Manipulation, Promises, Async/Await, Event Handling, ES6+ Features"
-    },
-    {
-      "id": "api-integration",
-      "icon": "plug",
-      "title": "API INTEGRATION",
-      "description": "REST APIs, Axios, Fetch API, JSON, Frontend-Backend Integration"
-    },
-    {
-      "id": "ui-development",
+      "id": "api-backend",
       "icon": "frame",
-      "title": "UI DEVELOPMENT",
-      "description": "Responsive Web Design, Flexbox, CSS Grid, Media Queries, Cross-Browser Compatibility, SEO-Friendly Development"
+      "title": "APIS, BACKEND & DB",
+      "description": "REST APIs, Axios, Fetch, Node.js, Express.js, FastAPI, MongoDB, SQL Server & Firebase"
     },
     {
-      "id": "backend-db",
-      "icon": "database",
-      "title": "BACKEND & DATABASE",
-      "description": "Node.js, Express.js, FastAPI, MongoDB, SQL Server, Firebase Firestore"
-    },
-    {
-      "id": "tools",
-      "icon": "wrench",
-      "title": "TOOLS",
-      "description": "Git, GitHub, VS Code, Postman, Figma, Chrome Developer Tools"
-    },
-    {
-      "id": "testing-debugging",
+      "id": "tools-testing",
       "icon": "compass",
-      "title": "TESTING & DEBUGGING",
-      "description": "Functional Testing, UI Testing, Browser Debugging, Troubleshooting, Performance Optimization"
-    },
-    {
-      "id": "core-concepts",
-      "icon": "book",
-      "title": "CORE CONCEPTS",
-      "description": "Object-Oriented Programming, DBMS, Operating Systems, Computer Networks"
+      "title": "TOOLS, QA & CORE CS",
+      "description": "Git, GitHub, Postman, Figma, UI/Functional Testing, Performance, OOP, DBMS & OS"
     }
   ],
   "processTitle": "MY PROCESS",
