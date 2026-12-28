@@ -8,7 +8,7 @@
   "lastName": "AWASTHI",
   "stampText": "BUILDING DIGITAL EXPERIENCES",
   "stampInitial": "B",
-  "portraitSrc": "/portrait.webp",
+  "portraitSrc": "./portrait.webp",
   "portraitAlt": "Bhumika Awasthi portrait",
   "experienceTitle": "WORK EXPERIENCE",
   "experience": [
