@@ -18,6 +18,24 @@
     "liveUrl": "https://mine-eraaah.vercel.app/"
   },
   {
+    "id": "craft-and-crumb",
+    "title": "CRAFT & CRUMB",
+    "category": "3D INTERACTIVE LANDING PAGE",
+    "discipline": "GSAP & JAVASCRIPT",
+    "year": "2025",
+    "featured": true,
+    "theme": "dark",
+    "image": "/projects/craft-and-crumb.jpg",
+    "mockupVariant": "culinary-dark",
+    "mockupHeadline": "CRAFT & CRUMB",
+    "mockupSubhead": "THE DECONSTRUCTED BURGER EXPERIENCE",
+    "mockupNav": ["STORY", "LAYERS", "CRAFT"],
+    "accentColor": "#C48A5A",
+    "description": "Designed and built an interactive 3D deconstructed burger landing page experience powered by GSAP timelines, ScrollTrigger choreography, and JavaScript—animating layered gourmet ingredients in 3D space with smooth scroll-driven storytelling and responsive motion.",
+    "tags": ["JavaScript", "GSAP", "ScrollTrigger", "3D Experience", "Landing Page"],
+    "liveUrl": "https://craft-and-crumb.vercel.app/"
+  },
+  {
     "id": "campuscoin",
     "title": "CAMPUSCOIN",
     "category": "BLOCKCHAIN CAMPUS WALLET",
@@ -41,7 +59,7 @@
     "category": "TOURISM & RESERVATION",
     "discipline": "WEB DESIGN & DEV",
     "year": "2024",
-    "featured": true,
+    "featured": false,
     "theme": "dark",
     "image": "/projects/agra-odyssey.jpg",
     "mockupVariant": "culinary-dark",
