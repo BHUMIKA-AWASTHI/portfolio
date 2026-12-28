@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Globe, Layers, LayoutGrid, Compass } from 'lucide-react';
+import { Globe, Layers, LayoutGrid, Compass, Code2, Cpu, Plug, Database, Wrench, BookOpen } from 'lucide-react';
 import SparkleIcon from './SparkleIcon';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -11,6 +11,12 @@ const SERVICE_ICONS = {
   layers: Layers,
   frame: LayoutGrid,
   compass: Compass,
+  code: Code2,
+  cpu: Cpu,
+  plug: Plug,
+  database: Database,
+  wrench: Wrench,
+  book: BookOpen,
 };
 
 export default function ServicesProcessSection({ profile }) {
@@ -74,7 +80,7 @@ export default function ServicesProcessSection({ profile }) {
               {profile.servicesTitle}
             </h2>
 
-            <div className="mt-8 space-y-8">
+            <div className="mt-8 space-y-5">
               {profile.services.map((service) => {
                 const Icon = SERVICE_ICONS[service.icon] || Globe;
                 return (
