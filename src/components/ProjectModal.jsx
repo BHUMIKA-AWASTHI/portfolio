@@ -35,7 +35,7 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  const coverSrc = project.coverImage || project.image;
+  const bannerSrc = project.modalImage || project.coverImage || project.image;
   const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl !== '#');
 
   return (
@@ -50,7 +50,7 @@ export default function ProjectModal({ project, onClose }) {
       <div
         ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl overflow-hidden border"
+        className="relative w-full max-w-xl max-h-[90vh] overflow-y-auto overflow-x-hidden border"
         style={{
           backgroundColor: 'var(--color-obsidian)',
           borderColor: 'var(--color-gold-dim)',
@@ -71,18 +71,18 @@ export default function ProjectModal({ project, onClose }) {
           <X className="h-4 w-4" />
         </button>
 
-        {coverSrc && (
-          <div className="relative h-48 sm:h-56 w-full overflow-hidden border-b" style={{ borderColor: 'var(--color-border-dark)' }}>
+        {bannerSrc && (
+          <div className="relative aspect-[16/9] w-full overflow-hidden border-b" style={{ borderColor: 'var(--color-border-dark)' }}>
             <img
-              src={coverSrc}
+              src={bannerSrc}
               alt={project.title}
-              className="h-full w-full object-cover object-[50%_20%]"
+              className="h-full w-full object-cover object-center"
             />
             <div
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(to top, rgba(17, 17, 17, 0.92) 0%, rgba(17, 17, 17, 0.28) 45%, rgba(17, 17, 17, 0) 100%)',
+                  'linear-gradient(to top, rgba(17, 17, 17, 0.55) 0%, rgba(17, 17, 17, 0.1) 30%, rgba(17, 17, 17, 0) 60%)',
               }}
             />
           </div>
