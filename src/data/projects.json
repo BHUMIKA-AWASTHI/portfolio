@@ -1,5 +1,24 @@
 [
   {
+    "id": "jamr",
+    "title": "JAMR",
+    "category": "MUSIC STREAMING & PWA",
+    "discipline": "MERN STACK & PWA",
+    "year": "2026",
+    "featured": true,
+    "theme": "dark",
+    "image": "./projects/jamr.jpg",
+    "modalImage": "./projects/jamr-banner.jpg",
+    "mockupVariant": "editorial-music",
+    "mockupHeadline": "JAMR",
+    "mockupSubhead": "STREAM, CURATE & DOWNLOAD",
+    "mockupNav": ["DISCOVER", "PLAYLISTS", "DOWNLOADS"],
+    "accentColor": "#B59972",
+    "description": "Built a full-stack music streaming web application and Progressive Web App (PWA) using the MERN stack. Features backend-powered audio streaming, creating and updating custom playlists, and offline song downloads.",
+    "tags": ["MERN Stack", "React.js", "Node.js", "MongoDB", "PWA"],
+    "liveUrl": "https://jamr-music.web.app/"
+  },
+  {
     "id": "mine-eraaah",
     "title": "MINE ERAAAH",
     "category": "FASHION E-COMMERCE",
