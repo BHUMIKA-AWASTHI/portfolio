@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { resolveAssetUrl } from '../utils/assetUrl';
 import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
 
@@ -7,7 +8,7 @@ function MockupArtwork({ project }) {
   const nav = project.mockupNav || ['WORK', 'ABOUT', 'CONTACT'];
   const variant = project.mockupVariant || 'editorial-fashion';
 
-  const coverSrc = project.coverImage || project.image;
+  const coverSrc = resolveAssetUrl(project.coverImage || project.image);
 
   if (coverSrc) {
     return (

@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { Menu, X } from 'lucide-react';
 import SparkleIcon from './SparkleIcon';
 import CircularBadge from './CircularBadge';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 const MOBILE_NAV_LINKS = [
   { label: 'Work Experience', href: '#work-experience' },
@@ -143,7 +144,7 @@ export default function HeroSection({ profile, startAnimation = true }) {
         {/* Mobile Full-Bleed Overlapping Portrait + Warm Bronze-Espresso Overlaid Editorial Footer */}
         <div className="relative z-20 flex-1 min-h-0 -mt-5 min-[400px]:-mt-6 sm:-mt-8 w-full overflow-hidden">
           <img
-            src={profile.portraitSrc}
+            src={resolveAssetUrl(profile.portraitSrc)}
             alt={profile.portraitAlt}
             className="hero-portrait hero-portrait-grade block w-full h-full object-cover object-[42%_2%]"
             style={{
@@ -289,7 +290,7 @@ export default function HeroSection({ profile, startAnimation = true }) {
           <div className="md:col-span-5 relative flex justify-center md:justify-start items-end order-1 md:order-2 self-end">
             <div className="hero-portrait relative w-[290px] sm:w-[340px] md:w-[390px] lg:w-[430px] max-w-full">
               <img
-                src={profile.portraitSrc}
+                src={resolveAssetUrl(profile.portraitSrc)}
                 alt={profile.portraitAlt}
                 className="hero-portrait-grade block w-full h-auto object-contain object-bottom drop-shadow-[0_18px_36px_rgba(32,22,12,0.16)]"
                 style={{

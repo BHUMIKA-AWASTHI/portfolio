@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { X, ArrowUpRight } from 'lucide-react';
+import { resolveAssetUrl } from '../utils/assetUrl';
 
 export default function ProjectModal({ project, onClose }) {
   const overlayRef = useRef(null);
@@ -35,7 +36,7 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  const bannerSrc = project.modalImage || project.coverImage || project.image;
+  const bannerSrc = resolveAssetUrl(project.modalImage || project.coverImage || project.image);
   const hasLiveUrl = Boolean(project.liveUrl && project.liveUrl !== '#');
 
   return (
